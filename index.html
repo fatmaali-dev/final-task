@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كيف تستجيب مواقع الويب لنقرات المستخدم باستخدام JavaScript؟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 dir="rtl">
+  المادة: تطبيقات الإنترنت والمنصات الإلكترونية
+</h2>
+<h2 dir="rtl">
+  الاسم بالكامل: فاطمة علي سعد محمد كريم
+</h2>
+<h2 dir="rtl">
+  الرقم الجامعي: <span dir="ltr">2502867</span>
+</h2>
+
+<button id="welcome-btn">اضغط هنا للترحيب</button>
+<p id="welcome-msg"></p>
+
+<hr>
+<h2 dir="rtl">
+  كيف تستجيب مواقع الويب لنقرات المستخدم باستخدام <span dir="ltr">؟JavaScript</span>
+</h2>
+<ol dir="rtl" type="1" style="list-style-type: decimal; padding-right: 30px;">
+  <li>
+    <h3 style="display: inline-block; margin: 0;">مقدمة</h3>
+  </li>
+</ol>
+
+<p dir="rtl">
+  في الأيام الأولى للويب، كانت صفحات المواقع ثابتة، ومع ظهور لغة <span dir="ltr">JavaScript</span>
+   أصبحت الصفحات تستجيب للمستخدم؛ ويمكن للموقع الاستجابة فوراً دون الحاجة إلى إعادة تحميل الصفحة بالكامل. يعتمد هذا التفاعل على مفهوم الأحداث (<span dir="ltr">Events</span>
+   )؛ فعند الضغط على زر أو رابط أو صورة، مثل النقر بالماوس أو لمس الشاشة أو كتابة حرف، فإن الحدث هو إشارة من المتصفح عند حدوث شيء معين، ويمكن للغة <span dir="ltr">JavaScript</span> الاستماع إلى هذه الأحداث وتنفيذ بعض الأكواد عند حدوثها.
+</p>
+<hr>
+
+<ol dir="rtl" type="1" start="2" style="list-style-type: decimal; padding-right: 30px;">
+  <li>
+    <h2 dir="rtl">
+     أفكار رئيسية
+    </h2>
+  </li>
+</ol>
+
+<img src="image.jpg" alt="إنفوجرافيك يلخص كيف تستجيب مواقع الويب لنقرات المستخدم باستخدام JavaScript">
+
+<ol dir="rtl" type="1" style="list-style-type: decimal; padding-right: 25px;">
+  <li>
+    <strong>الحدث (<span dir="ltr">Event</span>)</strong>
+  </li>
+</ol>
+
+<p dir="rtl">
+  الحدث هو شيء يحدث في الصفحة ويمكن للمتصفح اكتشافه، ومن أشهر الأحداث أحداث النقر والضغط.
+</p>
+<div class="table-wrap">
+<table dir="rtl" border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: auto;">
+  <thead>
+    <tr>
+      <th>الحدث (<span dir="ltr">Event</span>)</th>
+      <th>متى يحدث؟</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span dir="ltr">press</span></td>
+      <td>عند الضغط على عنصر</td>
+    </tr>
+    <tr>
+      <td><span dir="ltr">dblclick</span></td>
+      <td>عند النقر مرتين متتاليتين</td>
+    </tr>
+    <tr>
+      <td><span dir="ltr">Mouse press and release</span></td>
+      <td>عند الضغط على زر الماوس ثم تحريره</td>
+    </tr>
+    <tr>
+      <td><span dir="ltr">context menu</span></td>
+      <td>عند ظهور قائمة السياق نتيجة الضغط</td>
+    </tr>
+    <tr>
+      <td><span dir="ltr">touchstart</span></td>
+      <td>عند لمس شاشة الهاتف المحمول</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<h3 dir="rtl">
+  مستمع الأحداث (<span dir="ltr">Event Listener</span>)
+</h3>
+
+<p dir="rtl">
+  مستمع الأحداث هو دالة تنتظر حدوث حدث معين على عنصر محدد، وعند حدوثه تقوم بالتنفيذ. وتُعد <span dir="ltr">addEventListener</span> الطريقة الأكثر شيوعاً لإضافة مستمع للأحداث.
+</p>
+<h3 dir="rtl">
+  نموذج كائن المستند (<span dir="ltr">Document Object Model - DOM</span>)
+</h3>
+
+<p dir="rtl">
+  لكي تستجيب <span dir="ltr">JavaScript</span> للنقر، يجب أولاً أن تصل إلى العنصر الذي تم النقر عليه.
+</p>
+
+<p dir="rtl">
+  يحوّل المتصفح صفحة <span dir="ltr">HTML</span> إلى شجرة منظمة من العناصر تُسمّى <span dir="ltr">DOM</span>، ويمكن للغة <span dir="ltr">JavaScript</span> قراءتها وتعديلها. وتُعدّ دوال مثل <span dir="ltr">getElementById</span> و<span dir="ltr">querySelector</span> دوالاً قوية لهذا الغرض.
+</p>
+
+<h2 dir="rtl">خطوات التفاعل مع الضغط</h2>
+
+<ol dir="rtl">
+  <li>تحديد العنصر من الصفحة.</li>
+  <li>ربط مستمع الأحداث بالحدث المطلوب.</li>
+  <li>تنفيذ الاستجابة داخل دالة، مثل تغيير النص أو اللون أو إظهار عنصر.</li>
+</ol>
+
+<hr>
+<h3 dir="rtl">تطبيقات عملية</h3>
+
+<h4 dir="rtl">المثال الأول: تغيير النص عند الضغط على زر</h4>
+
+<p dir="rtl">
+  عند الضغط على الزر، يتم تنفيذ الكود داخل الدالة فيتغير النص الموجود في الفقرة فوراً دون إعادة تحميل الصفحة.
+</p>
+
+<pre dir="ltr" style="text-align: right;"><code>// إسناد العنصر إلى متغير
+const message = document.getElementById("msg");
+
+// سيتم تنفيذ الكود عند حدث الضغط على الزر
+button.addEventListener("click", () => {
+  message.textContent = "Hello";
+});</code></pre>
+
+<h4 dir="rtl">المثال الثاني: عدّاد النقرات</h4>
+
+<p dir="rtl">
+  تعيين قيمة العداد إلى صفر، ثم إضافة مستمع أحداث إلى أيقونة علامة الجمع. عند الضغط على الزر، يضيف العداد واحداً إلى القيمة في كل ضغطة؛ وتعمل هذه الأزرار مثل أزرار الإعجاب (<span dir="ltr">Like</span>).
+</p>
+
+<pre dir="ltr" style="text-align: right;"><code>let count = 0;
+const counter = document.getElementById("counter");
+const addBtn = document.getElementById("add-btn");
+
+addBtn.addEventListener("click", () => {
+  count += 1;
+  counter.textContent = count;
+});</code></pre>
+
+<h4 dir="rtl">المثال الثالث: إظهار القائمة وإخفاؤها</h4>
+
+<p dir="rtl">
+  الوصول إلى زر القائمة وتحديد عنصر <span dir="ltr">menu</span>، ثم كتابة كود لإظهار القائمة أو إخفاؤها. تقوم الدالة <span dir="ltr">toggle</span> بإضافة الكلاس إذا لم يكن موجوداً وإزالته إذا كان موجوداً، وتُستخدم هذه الطريقة في القوائم الجانبية وسلة التسوّق في المواقع.
+</p>
+
+<pre dir="ltr" style="text-align: right;"><code>const menuBtn = document.getElementById("menu-btn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click", () => {
+  menu.classList.toggle("active");
+});</code></pre>
+<hr>
+<h2 dir="rtl">مفاهيم متقدمة</h2>
+
+<h3 dir="rtl">كائن الحدث (<span dir="ltr">Event Object</span>)</h3>
+<p dir="rtl">
+  عند وقوع الحدث، يرسل المتصفح كائناً إلى الدالة يحتوي على معلومات عن الحدث، بما في ذلك العنصر الذي تم الضغط عليه (<span dir="ltr">event.target</span>) وإحداثيات الضغطة (<span dir="ltr">event.clientX</span> و<span dir="ltr">event.clientY</span>)، أي إحداثيات موضع الضغط على الصفحة، مع إمكانية كتابة كود لعرض العنصر الذي تم النقر عليه في وحدة التحكم (<span dir="ltr">Console</span>).
+</p>
+
+<h3 dir="rtl">منع السلوك الافتراضي (<span dir="ltr">Preventing Default Behaviour</span>)</h3>
+<p dir="rtl">
+  تحتوي بعض العناصر على سلوك تلقائي، مثل الروابط التي تنقلك إلى صفحة أخرى أو النماذج التي ترسل البيانات، ويمكن منع حدوث هذا السلوك باستخدام الطريقة <span dir="ltr">event.preventDefault()</span>، وقد تستخدمها عند التحقق من بيانات النموذج لمنع إرساله.
+</p>
+
+<h3 dir="rtl">انتشار الحدث (<span dir="ltr">Event Bubbling</span>)</h3>
+<p dir="rtl">
+  عند النقر على عنصر داخل عنصر آخر، ينتقل الحدث من العنصر الداخلي إلى العنصر الخارجي؛ حيث يبدأ الحدث من ذلك العنصر ثم ينتقل إلى الأعلى باتجاه العنصر الأب حتى يصل إلى أعلى الصفحة، ويمكن إيقاف ذلك باستخدام الدالة <span dir="ltr">event.stopPropagation()</span>.
+</p>
+
+<h3 dir="rtl">تفويض الأحداث (<span dir="ltr">Event Delegation</span>)</h3>
+<p dir="rtl">
+  بدلاً من ربط مستمع أحداث بكل عنصر في قائمة طويلة، نربط مستمعاً بالعنصر الأب ثم نحدد العنصر الفرعي الذي تم الضغط عليه باستخدام <span dir="ltr">event.target</span>. وتتميز هذه الطريقة بكفاءتها في استخدام الذاكرة، كما أنها تعمل مع العناصر التي تتم إضافتها لاحقاً. ويستخدم الكود الموجود في المقتطف محددات <span dir="ltr">JavaScript</span> لاختيار العناصر والتبديل بين حالتي «تم» و«لم يتم».
+</p>
+
+<h2 dir="rtl">تطبيقات واقعية في المواقع</h2>
+<ul dir="rtl">
+  <li><strong>المتاجر الإلكترونية:</strong> يعمل زر «أضف إلى السلة» على تحديث عدد المنتجات دون تحديث الصفحة.</li>
+  <li><strong>وسائل التواصل الاجتماعي:</strong> أزرار الإعجاب والتعليقات.</li>
+  <li><strong>القوائم المنسدلة والنوافذ المنبثقة:</strong> ومفاتيح التبديل إلى الوضع الداكن.</li>
+  <li><strong>الاختبارات الإلكترونية:</strong> يتم تسجيل إجابتك عند النقر على أحد الخيارات.</li>
+</ul>
+
+<h2 dir="rtl">الخاتمة</h2>
+<p dir="rtl">
+  الأحداث هي الوسيلة التي يتواصل بها المستخدم مع الصفحة، ومن خلالها تتحول الصفحات الثابتة إلى تطبيقات تفاعلية. وتتضمن العملية ثلاث خطوات في أبسط صورها: تحديد العنصر، وربط مستمع بالحدث، وتنفيذ الاستجابة. ويُعد فهم هذه الأساسيات خطوة مهمة لكل من يريد تعلم أطر العمل الحديثة مثل <span dir="ltr">React</span> و<span dir="ltr">Vue</span> لأنها تعتمد على المبدأ نفسه.
+</p>
+<hr>
+<h2 dir="rtl">المراجع</h2>
+<ul dir="rtl">
+  <li>
+    <span dir="ltr">MDN Web Docs – Introduction to events:</span>
+    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events" dir="ltr">
+      https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events
+    </a>
+  </li>
+  <li>
+    <span dir="ltr">MDN Web Docs – EventTarget: addEventListener() method:</span>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener" dir="ltr">
+      https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+    </a>
+  </li>
+  <li>
+    <span dir="ltr">JavaScript.info – Introduction to browser events:</span>
+    <a href="https://javascript.info/events" dir="ltr">
+      https://javascript.info/events
+    </a>
+  </li>
+  <li dir="rtl">
+    <span dir="ltr">MDN Web Docs – Document Object Model (DOM):</span>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model" dir="ltr">
+      https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
+    </a>
+  </li>
+</ul>
+
+<script src="script.js"></script>
+</body>
+</html>
